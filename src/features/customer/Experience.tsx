@@ -125,7 +125,7 @@ export function MenuView({
               restaurant.design?.content.coverUrl ||
               (cafe.slug === "cozy"
                 ? "/images/coffee.webp"
-                : "/images/syrian-table-hero.webp")
+                : "/images/fattoush-banner.webp")
             }
             alt=""
             priority
@@ -537,7 +537,7 @@ export function ItemModal({
         aria-label={en ? item.en || item.name : item.name}
       >
         <DialogHeader
-          title={tr("تفاصيل الطبق", "Make it yours")}
+          title={tr("تفاصيل الطبق", "Dish details")}
           onClose={onClose}
           closeLabel={t("إغلاق")}
         />

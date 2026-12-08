@@ -1,320 +1,55 @@
 .dining-guide {
   min-height: 100dvh;
+  padding: clamp(16px, 4vw, 64px) 16px;
   background: var(--sq-canvas);
   color: var(--sq-ink);
   font: 400 1rem/1.5 var(--sq-font-ui);
 }
-
 .guide-sheet {
-  max-width: 1440px;
-  margin-inline: auto;
-  padding-inline: clamp(18px, 5vw, 80px);
+  max-width: 760px;
+  margin: auto;
+  padding: 0 clamp(18px, 4vw, 46px);
+  background: white;
+  border-radius: 30px;
+  box-shadow: 0 18px 80px -35px #41395235;
 }
-
-.dining-guide :focus-visible {
-  outline: 2px solid var(--sq-saffron-ink);
-  outline-offset: 4px;
-  box-shadow: none;
+.guide-skip { position: fixed; z-index: 3; top: 4px; background: white; padding: 12px; transform: translateY(-160%); }
+.guide-skip:focus { transform: none; }
+.guide-header, .guide-brand, .guide-nav, .guide-nav > *, .venue-caption, .venue-menu, .guide-footer, .guide-table-note__title, .discovery-search {
+  display: flex; align-items: center; gap: 8px;
 }
-
-.guide-skip {
-  position: fixed;
-  inset-block-start: 10px;
-  inset-inline-start: 10px;
-  z-index: 3;
-  padding: 10px 16px;
-  background: var(--sq-ink);
-  color: var(--sq-surface);
-  transform: translateY(-160%);
-}
-.guide-skip:focus {
-  transform: none;
-}
-
-.guide-header,
-.guide-footer,
-.guide-toolbar,
-.venue-caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.guide-header {
-  min-height: 76px;
-  border-bottom: 1px solid var(--sq-ink);
-}
-
-.guide-brand,
-.guide-nav,
-.guide-language,
-.guide-admin,
-.venue-menu,
-.guide-table-note__title {
-  display: inline-flex;
-  align-items: center;
-}
-
-.guide-brand {
-  gap: 10px;
-  min-height: 44px;
-  font: 750 20px/1 "Inter", system-ui, sans-serif;
-  letter-spacing: -0.055em;
-  white-space: nowrap;
-}
-
-.guide-brand__mark {
-  display: grid;
-  place-items: center;
-  width: 31px;
-  height: 31px;
-  border-radius: 50%;
-  background: var(--sq-ink);
-  color: var(--sq-canvas);
-}
-.guide-brand__mark svg { transform: rotate(-12deg); }
-
-.guide-nav {
-  gap: clamp(12px, 2vw, 30px);
-  font-size: 14px;
-  font-weight: 500;
-}
-.guide-nav::before {
-  content: "";
-  order: 1;
-  height: 18px;
-  border-inline-start: 1px solid var(--sq-line-strong);
-}
-.guide-language,
-.guide-admin {
-  min-height: 44px;
-  gap: 7px;
-  white-space: nowrap;
-}
-.guide-admin { order: 2; }
-.guide-language:hover,
-.guide-admin:hover { color: var(--sq-saffron-ink); }
-.dining-guide[dir="rtl"] .guide-arrow { transform: scaleX(-1); }
-
-.guide-title {
-  padding-block: clamp(36px, 3.9vw, 58px) clamp(28px, 3.2vw, 46px);
-  font-family: var(--sq-font-display);
-  font-size: clamp(52px, 7.5vw, 108px);
-  font-weight: 500;
-  letter-spacing: -0.042em;
-  word-spacing: 0.035em;
-  line-height: 1.04;
-  text-wrap: balance;
-}
-.guide-title em {
-  font-weight: 400;
-  font-style: italic;
-}
-.dining-guide[dir="rtl"] .guide-title {
-  font-size: clamp(48px, 7.2vw, 100px);
-  line-height: 1.32;
-  letter-spacing: 0;
-  word-spacing: normal;
-}
-.dining-guide[dir="rtl"] .guide-title em {
-  font-style: normal;
-  font-weight: 700;
-}
-
-.guide-toolbar {
-  gap: 16px;
-  min-height: 64px;
-  border-block: 1px solid var(--sq-line-strong);
-}
-.discovery-categories {
-  display: flex;
-  align-items: center;
-  gap: clamp(5px, 1vw, 15px);
-}
-.discovery-categories button {
-  min-width: 48px;
-  min-height: 44px;
-  padding-inline: 8px;
-  color: var(--sq-text-2);
-  font-size: 15px;
-  font-weight: 500;
-  text-align: center;
-}
-.discovery-categories button[aria-pressed="true"] {
-  background: linear-gradient(var(--sq-saffron), var(--sq-saffron)) center bottom 4px / calc(100% - 16px) 3px no-repeat;
-  color: var(--sq-ink);
-  font-weight: 650;
-}
-.discovery-categories button:hover { color: var(--sq-ink); }
-
-.discovery-search {
-  display: flex;
-  flex: 0 1 270px;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  min-height: 44px;
-  padding-inline: 14px 5px;
-  border: 1px solid var(--sq-line-strong);
-  border-radius: 4px;
-  color: var(--sq-text-2);
-}
-.discovery-search > svg { flex: none; }
-.discovery-search input {
-  flex: 1;
-  min-width: 0;
-  width: 100%;
-  min-height: 42px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--sq-ink);
-  font-size: 16px;
-}
-.discovery-search input::placeholder { color: var(--sq-text-2); }
-.discovery-search input::-webkit-search-cancel-button { display: none; }
-.discovery-search:focus-within { border-color: var(--sq-saffron-ink); }
-.discovery-search:has(input:focus-visible) {
-  outline: 2px solid var(--sq-saffron-ink);
-  outline-offset: 2px;
-}
-.discovery-search input:focus-visible { outline: none; }
-.discovery-search button {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 40px;
-  height: 42px;
-}
-
-.guide-venues {
-  display: grid;
-  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
-  gap: clamp(22px, 3vw, 44px);
-  padding-block-start: clamp(20px, 2.2vw, 32px);
-}
-.dining-guide .home-venue {
-  display: block;
-  min-width: 0;
-  align-self: start;
-}
-.venue-photo {
-  width: 100%;
-  height: clamp(272px, min(32vw, 45vh), 456px);
-  border-radius: 2px;
-}
-.venue-photo img {
-  transition: transform 350ms var(--sq-ease);
-}
-.venue-caption {
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 12px 18px;
-  padding-block: 18px 4px;
-}
-.venue-details h2,
-.guide-table-note h2 {
-  font-family: var(--sq-font-display);
-  font-weight: 500;
-  letter-spacing: -0.045em;
-  line-height: 1.18;
-}
-.venue-details h2 {
-  font-size: clamp(29px, 2.9vw, 42px);
-}
-.venue-details p {
-  margin-top: 5px;
-  color: var(--sq-text-2);
-  font-size: 14px;
-}
-.dining-guide[dir="rtl"] :is(.venue-details h2, .guide-table-note h2) {
-  line-height: 1.4;
-  letter-spacing: 0;
-}
-.venue-menu {
-  align-self: center;
-  gap: 7px;
-  padding-block: 5px;
-  border-bottom: 1px solid var(--sq-ink);
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.home-venue:focus-visible .venue-menu {
-  border-color: var(--sq-saffron-ink);
-  color: var(--sq-saffron-ink);
-}
-@media (hover: hover) {
-  .home-venue:hover .venue-photo img { transform: scale(1.025); }
-  .home-venue:hover .venue-menu {
-    border-color: var(--sq-saffron-ink);
-    color: var(--sq-saffron-ink);
-  }
-}
-
-.guide-table-note {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
-  align-items: center;
-  gap: 22px;
-  margin-top: clamp(48px, 5.2vw, 78px);
-  padding-block: clamp(26px, 3vw, 44px);
-  border-block: 1px solid var(--sq-line-strong);
-}
-.guide-table-note__title { gap: 14px; }
-.guide-table-note h2 { font-size: clamp(26px, 2.5vw, 34px); }
-.guide-table-note p {
-  max-width: 60ch;
-  color: var(--sq-text-2);
-  font-size: 16px;
-  line-height: 1.65;
-}
-.guide-footer {
-  gap: 12px;
-  padding-block: 24px;
-  color: var(--sq-text-2);
-  font-size: 13px;
-}
-.guide-footer small { font: inherit; }
-
-@media (min-width: 700px) and (max-width: 1040px) {
-  .venue-caption { flex-direction: column; }
-  .venue-menu { align-self: flex-start; }
-}
-@media (max-width: 699px) {
-  .guide-header { min-height: 65px; }
-  .guide-brand { gap: 6px; font-size: 17px; }
-  .guide-brand__mark { width: 27px; height: 27px; }
-  .guide-brand__mark svg { width: 16px; height: 16px; }
-  .guide-nav { column-gap: 10px; font-size: 13px; }
-  .guide-language, .guide-admin { gap: 5px; }
-  .guide-title { padding-block: 32px 26px; }
-  .guide-toolbar {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-    padding-block: 9px;
-  }
-  .discovery-search { flex: auto; }
-  .discovery-categories { gap: 8px; }
-  .guide-venues { grid-template-columns: 1fr; gap: 30px; }
-  .venue-photo { height: auto; aspect-ratio: 1.55; }
-  .venue-caption {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 14px;
-    padding-block-start: 12px;
-  }
-  .venue-menu { font-size: 13px; }
-  .guide-table-note { grid-template-columns: 1fr; gap: 12px; }
-}
-@media (max-width: 399px) {
-  .guide-nav { gap: 7px; }
-  .guide-brand { font-size: 16px; }
+.guide-header, .guide-footer, .venue-caption { justify-content: space-between; }
+.guide-header { padding-block: 22px; flex-wrap: wrap; }
+.guide-brand { color: #465727; font: italic 650 clamp(17px, 3vw, 24px)/1 Georgia, serif; }
+.guide-brand__mark { display: grid; place-items: center; border-radius: 80% 12% 80% 12%; background: #53642c; color: white; width: 29px; height: 29px; }
+.guide-nav { flex-wrap: wrap; font-size: 12px; }
+.guide-nav > * { border-radius: 100px; background: var(--sq-sunken); min-height: 40px; padding: 0 12px; }
+.guide-banner { display: flex; align-items: center; min-height: clamp(178px, 31vw, 280px); border-radius: 24px; background: #f7f6ed url("/images/fattoush-banner.webp") center / cover; }
+.dining-guide[dir="rtl"] .guide-banner { transform: scaleX(-1); }
+.dining-guide[dir="rtl"] .guide-title { transform: scaleX(-1); margin-inline: auto 0; }
+.guide-title { width: 49%; padding: 16px clamp(14px, 3vw, 36px); font: 500 clamp(28px, 5vw, 55px)/1.07 var(--sq-font-display); color: #3e492c; }
+.guide-title em { display: block; }
+.guide-toolbar { display: flex; flex-direction: column; gap: 14px; margin-block: 22px 0; }
+.discovery-search { order: -1; min-height: 48px; border: 1px solid var(--sq-line); border-radius: 18px; padding-inline: 17px; color: var(--sq-text-2); }
+.discovery-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; }
+.discovery-search:focus-within { outline: 2px solid var(--sq-saffron-ink); }
+.discovery-categories { display: flex; gap: 18px; border-bottom: 1px solid var(--sq-line); }
+.discovery-categories button { padding: 10px 3px; border-bottom: 2px solid transparent; font-size: 14px; color: var(--sq-text-2); }
+.discovery-categories button[aria-pressed=true] { color: var(--sq-ink); border-color: var(--sq-saffron-ink); font-weight: 700; }
+.home-venue { display: flex; align-items: center; gap: 18px; padding-block: 20px; border-bottom: 1px solid var(--sq-line-2); }
+.venue-photo { width: clamp(58px, 9vw, 78px); aspect-ratio: 1; flex: none; border-radius: 50%; box-shadow: 0 5px 14px #34451e18; }
+.venue-caption { flex: 1; min-width: 0; }
+.venue-details h2, .guide-table-note h2 { font: 650 18px/1.5 var(--sq-font-ui); }
+.venue-details p, .guide-table-note p { font-size: 14px; color: var(--sq-text-2); }
+.venue-menu { font-size: 12px; border: 1px solid var(--sq-line); border-radius: 12px; padding: 8px 10px; text-align: center; }
+.home-venue:hover .venue-menu { background: var(--sq-saffron-soft); }
+.guide-table-note { background: var(--sq-sunken); border-radius: 18px; padding: 18px; margin-top: 22px; }
+.guide-table-note p { margin-top: 6px; }
+.guide-footer { padding-block: 20px; color: var(--sq-text-2); font-size: 12px; }
+@media (max-width: 520px) {
+  .dining-guide { padding: 0; background: white; }
+  .guide-sheet { border-radius: 0; box-shadow: none; }
+  .guide-nav > * { padding-inline: 8px; }
   .guide-admin svg { display: none; }
-  .guide-language svg { width: 14px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .venue-photo img { transition: none; }
-  .home-venue:hover .venue-photo img { transform: none; }
+  .venue-menu { flex-direction: column; gap: 0; }
 }

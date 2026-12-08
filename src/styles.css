@@ -20,23 +20,23 @@
    platform console. Legacy names (--teal, --red, --px-*) are aliased to these
    per surface. */
 :root {
-    --sq-ink: #1c1714;
-    --sq-ink-2: #2e2620;
-    --sq-ink-3: #4a4038;
-    --sq-text: #1c1714;
-    --sq-text-2: #685e55;
-    --sq-text-3: #8a8077;
-    --sq-canvas: #faf6f0;
+    --sq-ink: #252c1d;
+    --sq-ink-2: #39432b;
+    --sq-ink-3: #49533c;
+    --sq-text: #252c1d;
+    --sq-text-2: #62675f;
+    --sq-text-3: #70756c;
+    --sq-canvas: #f5f4f8;
     --sq-surface: #ffffff;
-    --sq-sunken: #f4eee6;
-    --sq-sunken-2: #ebe2d6;
-    --sq-line: #e8dfd3;
-    --sq-line-2: #f0e9df;
-    --sq-line-strong: #d3c5b2;
-    --sq-saffron: #e9a23b;
-    --sq-saffron-2: #f2b552;
-    --sq-saffron-soft: #fcefd9;
-    --sq-saffron-ink: #8f5300;
+    --sq-sunken: #f7f8f5;
+    --sq-sunken-2: #ebede6;
+    --sq-line: #e3e6df;
+    --sq-line-2: #eff0ec;
+    --sq-line-strong: #cdd2c5;
+    --sq-saffron: #b9ce72;
+    --sq-saffron-2: #cbdd92;
+    --sq-saffron-soft: #f0f5df;
+    --sq-saffron-ink: #53642c;
     --sq-success: #2f6b47;
     --sq-success-soft: #e8f3eb;
     --sq-danger: #b42318;
@@ -54,7 +54,7 @@
         0 14px 34px -18px rgb(28 23 20 / 0.24);
     --sq-shadow-lg: 0 2px 6px rgb(28 23 20 / 0.06),
         0 32px 80px -28px rgb(28 23 20 / 0.45);
-    --sq-ring: 0 0 0 4px rgb(233 162 59 / 0.24);
+    --sq-ring: 0 0 0 4px rgb(127 152 65 / 0.24);
     --sq-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     --sq-font-ui: "Inter", "IBM Plex Sans Arabic", system-ui, sans-serif;
     --sq-font-display: "Fraunces", "El Messiri", Georgia, serif;
