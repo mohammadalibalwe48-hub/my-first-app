@@ -89,7 +89,7 @@ with sync_playwright() as p:
    assert page.locator('.cx-head').bounding_box()['y']<=1,'Opening a restaurant keeps the old page scroll position'
    assert page.evaluate('window.scrollY')<2
    columns=page.locator('.cx-grid').evaluate('e=>getComputedStyle(e).gridTemplateColumns.split(" ").length')
-   assert columns==(3 if 600<=width<=900 else 2),('Wrong menu grid',width,columns)
+   assert columns==1,('Expected a single menu list',width,columns)
    if width>900: assert page.locator('.desktop-order-rail').is_visible()
    else: assert not page.locator('.desktop-order-rail').is_visible()
    page.locator('.cx-dish').nth(2).locator('.is-missing').wait_for()

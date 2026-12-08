@@ -3345,3 +3345,41 @@
     transform: none !important;
   }
 }
+
+/* White menu sheets and photographic dish rows. */
+.cx-head { background: rgb(255 255 255 / .96); }
+.app-layout { max-width: 1220px; }
+.cx-main { padding: clamp(16px, 2.6vw, 36px); background: white; border-radius: 26px; box-shadow: var(--sq-shadow); }
+.restaurant-profile { min-height: 215px; margin-inline: 0; border-radius: 22px; background: #f7f6ee; color: var(--sq-ink); }
+.restaurant-profile__cover { inset-inline: auto 0; width: 58%; }
+.restaurant-profile__scene::after { background: linear-gradient(to right, #f7f6ee 41%, transparent 72%); }
+[dir=rtl] .restaurant-profile__scene::after { background: linear-gradient(to left, #f7f6ee 41%, transparent 72%); }
+.restaurant-profile__scene-label { justify-content: flex-end; }
+.restaurant-profile__scene-label > span, .restaurant-profile__body .ui-eyebrow { display: none; }
+.restaurant-profile__body { align-self: center; display: block; max-width: 62%; padding: 0 clamp(16px, 2vw, 28px) 22px; text-shadow: none; }
+.restaurant-profile__logo { width: 32px; height: 32px; margin-bottom: 8px; border-radius: 50%; box-shadow: none; background: #e6edcf; }
+.restaurant-profile__logo svg { width: 16px; }
+.restaurant-profile__body h1 { font-size: clamp(25px, 3vw, 39px); color: var(--sq-ink); }
+.restaurant-profile__body p, .restaurant-profile__body small { color: var(--sq-text-2); }
+.cx-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.cx-dish { flex-direction: row; align-items: center; gap: clamp(12px, 2vw, 24px); padding: 18px 2px; overflow: visible; border: 0; border-bottom: 1px solid var(--sq-line-2); border-radius: 0; box-shadow: none; }
+.cx-dish:hover { transform: none; box-shadow: none; }
+.product-photo { width: clamp(60px, 8vw, 88px); flex: none; overflow: visible; }
+.cx-dish__media { aspect-ratio: 1; border-radius: 50%; box-shadow: 0 5px 14px #34451e18; }
+.product-save { inset-block: auto -5px; inset-inline-end: -4px; width: 30px; height: 30px; min-height: 30px; border: 1px solid var(--sq-line); }
+.product-save svg { width: 14px; }
+.product-label { position: static; display: inline-flex; margin-top: 7px; padding: 2px 6px; color: var(--sq-saffron-ink); background: var(--sq-saffron-soft); font-size: 10px; }
+.product-info { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-height: 0; gap: 4px 12px; padding: 0; }
+.product-info > p { grid-column: 1; }
+.product-bottom { grid-column: 2; grid-row: 1 / 3; flex-direction: column-reverse; align-items: flex-end; margin: 0; padding: 0; }
+.product-bottom > strong { font-size: 13px; }
+.cx-add { width: 42px; height: 36px; min-height: 36px; border: 1px solid var(--sq-line); border-radius: 11px; background: white; box-shadow: none; }
+.product-detail__image { width: min(48%, 210px); height: auto; aspect-ratio: 1; margin: 24px auto; border-radius: 50%; box-shadow: 0 10px 30px #35441d19; }
+.product-detail__title { flex-direction: column; align-items: center; gap: 6px; }
+.product-detail__content > .ui-eyebrow { display: block; text-align: center; }
+.basket-line > .ui-food-photo, .cx-slip__thumb, .order-receipt__photos .ui-food-photo { border-radius: 50%; }
+@media (max-width: 699px) {
+  .app-layout, .app-layout.has-order-rail { padding-inline: 0; }
+  .cx-main { border-radius: 0; box-shadow: none; }
+  .cx-cats { margin-inline: 0; padding-inline: 0; }
+}

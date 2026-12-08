@@ -5,7 +5,7 @@ import {
   Globe2,
   ScanLine,
   Search,
-  Utensils,
+  Leaf,
   X,
 } from "lucide-react";
 import { Button, EmptyState, FoodPhoto } from "../components/AppKit";
@@ -87,7 +87,7 @@ export default function LandingPage({
         <header className="guide-header">
           <a className="guide-brand" href="/" aria-label="SYRIAN QR">
             <span className="guide-brand__mark" aria-hidden="true">
-              <Utensils size={18} />
+              <Leaf size={18} />
             </span>
             <span dir="ltr">SYRIAN QR</span>
           </a>
@@ -120,9 +120,11 @@ export default function LandingPage({
         </header>
 
         <main id="restaurants" tabIndex={-1} aria-labelledby="guide-title">
+          <section className="guide-banner">
           <h1 className="guide-title" id="guide-title">
             {t("منيوهات", "Menus in")} <em>{t("دمشق", "Damascus")}</em>
           </h1>
+          </section>
 
           <div
             className="guide-toolbar"
