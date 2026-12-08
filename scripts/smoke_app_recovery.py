@@ -14,24 +14,44 @@ def context(browser, init=None):
  if init:c.add_init_script(init)
  return c
 
+def track_documents(page):
+ documents = []
+ def record_navigation(request):
+  if request.is_navigation_request() and request.resource_type == 'document' and request.frame == page.main_frame:
+   documents.append(request.url)
+ page.on('request', record_navigation)
+ return documents
+
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
- # A stale chunk fails once, triggers one guarded reload, then the page opens.
- c=context(browser);failed={'count':0}
- def once(route):
-  failed['count']+=1
-  if failed['count']==1:return route.abort()
+ # Fail both preload and import attempts until the browser navigates again.
+ c = context(browser)
+ page = c.new_page()
+ documents = track_documents(page)
+ def stale_chunk(route):
+  if len(documents) == 1:
+   return route.abort()
   return route.continue_()
- c.route('**/assets/HomePage-*.js',once)
- page=c.new_page();page.goto(BASE);page.locator('.home-venue').first.wait_for()
- assert failed['count']==2,failed
+ c.route('**/assets/HomePage-*.js', stale_chunk)
+ page.goto(BASE)
+ page.locator('.home-venue').first.wait_for()
+ assert len(documents) == 2, documents
  print('PASS interrupted route chunk recovers with one reload',flush=True);c.close()
  # A permanent chunk outage must show a retry UI rather than loop or turn white.
- c=context(browser);failures={'count':0}
- def always(route):failures['count']+=1;route.abort()
- c.route('**/assets/HomePage-*.js',always);page=c.new_page();page.goto(BASE);page.locator('.app-recovery button').wait_for()
- page.wait_for_timeout(400);assert failures['count']==2,failures
- page.locator('.app-recovery button').focus();page.keyboard.press('Enter');page.locator('.app-recovery button').wait_for();assert failures['count']==3
+ c = context(browser)
+ page = c.new_page()
+ documents = track_documents(page)
+ c.route('**/assets/HomePage-*.js', lambda route: route.abort())
+ page.goto(BASE)
+ retry = page.locator('.app-recovery button')
+ retry.wait_for()
+ page.wait_for_timeout(400)
+ assert len(documents) == 2, documents
+ retry.focus()
+ with page.expect_event('domcontentloaded'):
+  page.keyboard.press('Enter')
+ retry.wait_for()
+ assert len(documents) == 3, documents
  print('PASS permanent chunk outage has accessible manual retry and no reload loop',flush=True);c.close()
  # A failed entry bundle is caught even before React runs. Preserve the QR URL.
  c=context(browser);entry_failures={'count':0}

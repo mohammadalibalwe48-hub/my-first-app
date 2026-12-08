@@ -1,10 +1,9 @@
-import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { useUI } from "../context/UI";
 import LandingPage from "../landing/LandingPage";
 
 export default function HomePage() {
   const location = useLocation();
-  const navigate = useNavigate();
   const { language, toggleLanguage } = useUI();
 
   const params = new URLSearchParams(location.search);
@@ -21,15 +20,5 @@ export default function HomePage() {
     );
   }
 
-  return (
-    <LandingPage
-      language={language}
-      onToggleLanguage={toggleLanguage}
-      onOpenCafe={(slug) => navigate(`/c/${slug}`)}
-      onOpenAdmin={() => {
-        window.scrollTo({ top: 0, behavior: "instant" });
-        navigate("/admin");
-      }}
-    />
-  );
+  return <LandingPage language={language} onToggleLanguage={toggleLanguage} />;
 }
