@@ -1,15 +1,10 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Globe2,
-  QrCode,
-  Search,
-  X,
-} from "lucide-react";
+import { ArrowDown, ArrowUpRight, Globe2, Search, X } from "lucide-react";
 import { Button, EmptyState, FoodPhoto } from "../components/AppKit";
 import "../features/customer/app.css";
+import VenueCover from "./VenueCover";
+import TableGuide from "./TableGuide";
 import "./landing.css";
 
 const restaurants = [
@@ -72,7 +67,6 @@ export default function LandingPage({
       : results.length === 1
         ? t("مكان واحد", "1 place")
         : t("مكانين", "2 places");
-  const cover = restaurants[0];
 
   const clearSearch = () => {
     setQuery("");
@@ -128,7 +122,10 @@ export default function LandingPage({
         <section className="guide-cover" aria-labelledby="guide-title">
           <div className="guide-cover-copy">
             <h1 id="guide-title">
-              {t("على سفرة", "A table in")} <em>{t("الشام", "Damascus.")}</em>
+              <span className="guide-title-line">
+                {t("على سفرة", "A table in")}
+              </span>{" "}
+              <em>{t("الشام", "Damascus.")}</em>
             </h1>
             <p>
               {t(
@@ -141,24 +138,7 @@ export default function LandingPage({
               <ArrowDown size={17} aria-hidden="true" />
             </a>
           </div>
-          <Link
-            className="guide-cover-photo"
-            to={`/c/${cover.slug}`}
-            aria-label={t(
-              `افتح منيو ${cover.name.ar}`,
-              `Open menu for ${cover.name.en}`,
-            )}
-          >
-            <FoodPhoto src={cover.image} alt="" priority />
-            <span className="guide-photo-caption">
-              <bdi>{cover.name[language]}</bdi>
-              <ArrowUpRight
-                size={17}
-                className="guide-arrow"
-                aria-hidden="true"
-              />
-            </span>
-          </Link>
+          <VenueCover language={language} venues={restaurants} />
         </section>
 
         <section
@@ -275,23 +255,7 @@ export default function LandingPage({
           )}
         </section>
 
-        <section
-          className="guide-table-note guide-width"
-          id="how-it-works"
-          tabIndex={-1}
-          aria-labelledby="table-title"
-        >
-          <QrCode size={34} strokeWidth={1.6} aria-hidden="true" />
-          <h2 id="table-title">
-            {t("قاعد بالمطعم؟", "Already at the table?")}
-          </h2>
-          <p>
-            {t(
-              "امسح رمز الـ QR على طاولتك ليفتح منيو المطعم. اختار أطباقك وابعث طلبك للمطبخ.",
-              "Scan the QR code on your table to open its menu. Pick your dishes and send your order to the kitchen.",
-            )}
-          </p>
-        </section>
+        <TableGuide language={language} />
       </main>
 
       <footer className="guide-footer guide-width">

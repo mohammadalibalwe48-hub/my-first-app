@@ -1,0 +1,103 @@
+.table-tent {
+  position: relative;
+  width: min(100%, 300px);
+  aspect-ratio: 1.48;
+  justify-self: center;
+  isolation: isolate;
+  container-type: inline-size;
+  perspective: 700px;
+  perspective-origin: 50% 42%;
+  user-select: none;
+}
+
+.table-tent__shadow {
+  position: absolute;
+  left: 19%;
+  bottom: 8%;
+  width: 70%;
+  height: 13%;
+  border-radius: 50%;
+  background: #593820;
+  opacity: 0.26;
+  filter: blur(7px);
+  transform: rotate(-6deg);
+}
+
+/* Both sheets pivot from the same score line. The open ends sit on the table. */
+.table-tent__fold {
+  position: absolute;
+  left: 23%;
+  top: 10%;
+  width: 51%;
+  height: 76%;
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(-13deg) rotateY(-30deg) rotateZ(-4deg);
+}
+
+.table-tent__front,
+.table-tent__back {
+  position: absolute;
+  inset: 0;
+  transform-origin: center top;
+  border-radius: 2px 2px 0 0;
+}
+
+.table-tent__back {
+  transform: rotateX(-19deg);
+  background: linear-gradient(180deg, #401b1a, #753932 72%, #915245);
+  border-bottom: 2px solid #caac8f;
+  box-shadow: inset -1px 0 #c6a792;
+}
+
+.table-tent__front {
+  display: grid;
+  padding: 5.5%;
+  transform: rotateX(19deg);
+  color: #742d28;
+  background: linear-gradient(145deg, #fff5dc, #f8e9ca 65%, #efdbb9);
+  border-top: 2px solid #fff9e6;
+  border-bottom: 2px solid #b59877;
+  box-shadow: inset -1px 0 #dac4a7;
+}
+
+.table-tent__print {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  justify-items: center;
+  padding: 5% 0 4%;
+  border: 1px solid #9a5d4b;
+  outline: 1px solid #c59c7e;
+  outline-offset: -4px;
+}
+
+.table-tent__brand {
+  font: 600 3.7cqi/1.3 "Fraunces", Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+.table-tent__mark {
+  align-self: stretch;
+  width: 42%;
+  margin-block: 4%;
+  background: currentColor;
+  mask: url("/favicon.svg") center / contain no-repeat;
+}
+
+.table-tent__title {
+  font: italic 500 10cqi/1 "Fraunces", Georgia, serif;
+}
+
+.table-tent__title:lang(ar) {
+  font: 700 9.5cqi/1.15 "Amiri", "El Messiri", Georgia, serif;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .table-tent__fold {
+    transition: transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .table-tent:hover .table-tent__fold {
+    transform: rotateX(-11deg) rotateY(-18deg) rotateZ(-2deg);
+  }
+}
