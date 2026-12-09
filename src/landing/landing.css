@@ -1,89 +1,92 @@
+/* A two-page spread: a typeset cover facing a full-bleed food photograph. */
 .dining-guide {
+  --guide-wine: #742d28;
+  --guide-rose: #f3c8ae;
+  --guide-gutter: clamp(18px, 5vw, 80px);
+  --guide-serif: "Fraunces", Georgia, serif;
   min-height: 100dvh;
   background: var(--sq-canvas);
   color: var(--sq-ink);
   font: 400 1rem/1.5 var(--sq-font-ui);
 }
 
-.guide-sheet {
-  max-width: 1440px;
+.dining-guide[dir="rtl"] {
+  --guide-serif: "Amiri", "El Messiri", Georgia, serif;
+}
+.guide-width,
+.guide-cover {
+  max-width: 1600px;
   margin-inline: auto;
-  padding-inline: clamp(18px, 5vw, 80px);
+}
+.guide-width {
+  padding-inline: var(--guide-gutter);
 }
 
 .dining-guide :focus-visible {
-  outline: 2px solid var(--sq-saffron-ink);
+  outline: 2px solid var(--guide-wine);
   outline-offset: 4px;
   box-shadow: none;
 }
-
 .guide-skip {
   position: fixed;
   inset-block-start: 10px;
   inset-inline-start: 10px;
-  z-index: 3;
+  z-index: 4;
   padding: 10px 16px;
   background: var(--sq-ink);
-  color: var(--sq-surface);
+  color: var(--sq-canvas);
   transform: translateY(-160%);
 }
 .guide-skip:focus {
   transform: none;
 }
 
-.guide-header,
-.guide-footer,
-.guide-toolbar,
-.venue-caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
 .guide-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
   min-height: 76px;
-  border-bottom: 1px solid var(--sq-ink);
 }
-
 .guide-brand,
 .guide-nav,
+.guide-tools,
 .guide-language,
 .guide-admin,
-.venue-menu,
-.guide-table-note__title {
+.guide-browse,
+.guide-photo-caption {
   display: inline-flex;
   align-items: center;
 }
-
 .guide-brand {
-  gap: 10px;
+  justify-self: start;
+  gap: 8px;
   min-height: 44px;
-  font: 750 20px/1 "Inter", system-ui, sans-serif;
-  letter-spacing: -0.055em;
+  color: var(--guide-wine);
+  font:
+    650 28px/1 "Fraunces",
+    Georgia,
+    serif;
+  letter-spacing: -0.045em;
   white-space: nowrap;
 }
-
-.guide-brand__mark {
-  display: grid;
-  place-items: center;
-  width: 31px;
-  height: 31px;
-  border-radius: 50%;
-  background: var(--sq-ink);
-  color: var(--sq-canvas);
+.guide-brand-mark {
+  width: 35px;
+  aspect-ratio: 1;
+  background: currentColor;
+  mask: url("/favicon.svg") center / contain no-repeat;
 }
-.guide-brand__mark svg { transform: rotate(-12deg); }
-
-.guide-nav {
-  gap: clamp(12px, 2vw, 30px);
+.guide-nav,
+.guide-tools {
+  gap: clamp(12px, 2vw, 32px);
   font-size: 14px;
   font-weight: 500;
 }
-.guide-nav::before {
-  content: "";
-  order: 1;
-  height: 18px;
-  border-inline-start: 1px solid var(--sq-line-strong);
+.guide-nav a {
+  padding-block: 12px;
+}
+.guide-tools {
+  justify-self: end;
 }
 .guide-language,
 .guide-admin {
@@ -91,79 +94,154 @@
   gap: 7px;
   white-space: nowrap;
 }
-.guide-admin { order: 2; }
-.guide-language:hover,
-.guide-admin:hover { color: var(--sq-saffron-ink); }
-.dining-guide[dir="rtl"] .guide-arrow { transform: scaleX(-1); }
-
-.guide-title {
-  padding-block: clamp(36px, 3.9vw, 58px) clamp(28px, 3.2vw, 46px);
-  font-family: var(--sq-font-display);
-  font-size: clamp(52px, 7.5vw, 108px);
-  font-weight: 500;
-  letter-spacing: -0.042em;
-  word-spacing: 0.035em;
-  line-height: 1.04;
-  text-wrap: balance;
+.guide-admin {
+  padding-inline: 14px;
+  border: 1px solid var(--sq-line-strong);
+  border-radius: 3px;
 }
-.guide-title em {
-  font-weight: 400;
+.guide-nav a:hover,
+.guide-language:hover {
+  color: var(--guide-wine);
+  text-decoration: underline;
+}
+.guide-admin:hover {
+  background: var(--sq-sunken);
+  border-color: var(--sq-ink);
+}
+.dining-guide[dir="rtl"] .guide-arrow {
+  transform: scaleX(-1);
+}
+
+.guide-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  background: var(--guide-wine);
+  color: var(--sq-canvas);
+}
+.guide-cover-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: clamp(384px, 33vw, 518px);
+  padding: clamp(34px, 3.5vw, 56px) var(--guide-gutter) clamp(44px, 4vw, 64px);
+}
+.guide-cover-copy::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 12px;
+  background: repeating-conic-gradient(#ad5d50 0 25%, transparent 0 50%) 0 0 /
+    12px 12px;
+}
+.guide-cover h1 {
+  font: 400 clamp(66px, 6.8vw, 112px)/0.99 var(--guide-serif);
+  letter-spacing: -0.045em;
+  word-spacing: 0.045em;
+}
+.guide-cover h1 em {
+  display: block;
+  color: var(--guide-rose);
   font-style: italic;
 }
-.dining-guide[dir="rtl"] .guide-title {
-  font-size: clamp(48px, 7.2vw, 100px);
-  line-height: 1.32;
-  letter-spacing: 0;
-  word-spacing: normal;
+.guide-cover-copy p {
+  max-width: 36ch;
+  margin-block: 22px 24px;
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.55;
 }
-.dining-guide[dir="rtl"] .guide-title em {
-  font-style: normal;
-  font-weight: 700;
-}
-
-.guide-toolbar {
-  gap: 16px;
-  min-height: 64px;
-  border-block: 1px solid var(--sq-line-strong);
-}
-.discovery-categories {
-  display: flex;
-  align-items: center;
-  gap: clamp(5px, 1vw, 15px);
-}
-.discovery-categories button {
-  min-width: 48px;
-  min-height: 44px;
-  padding-inline: 8px;
-  color: var(--sq-text-2);
+.guide-browse {
+  justify-content: space-between;
+  gap: 26px;
+  min-height: 46px;
+  padding: 9px 16px;
+  border-radius: 3px;
+  background: var(--sq-canvas);
+  color: var(--guide-wine);
   font-size: 15px;
-  font-weight: 500;
-  text-align: center;
+  font-weight: 600;
 }
-.discovery-categories button[aria-pressed="true"] {
-  background: linear-gradient(var(--sq-saffron), var(--sq-saffron)) center bottom 4px / calc(100% - 16px) 3px no-repeat;
+.guide-browse:hover,
+.guide-cover-photo:hover .guide-photo-caption {
+  background: var(--guide-rose);
+}
+.guide-browse:focus-visible {
+  outline-color: var(--sq-canvas);
+}
+.guide-cover-photo {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+.guide-cover-photo > .ui-food-photo {
+  position: absolute;
+  inset: 0;
+}
+.guide-cover-photo img {
+  object-position: 54% 54%;
+}
+.guide-photo-caption {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: 20px;
+  inset-block-end: 18px;
+  gap: 14px;
+  min-height: 36px;
+  padding: 5px 12px;
+  background: var(--sq-canvas);
   color: var(--sq-ink);
-  font-weight: 650;
+  font-size: 14px;
+  font-weight: 550;
 }
-.discovery-categories button:hover { color: var(--sq-ink); }
+.guide-cover-photo:focus-visible {
+  z-index: 1;
+  outline-offset: -5px;
+  outline-color: white;
+}
+.guide-cover-photo:focus-visible .guide-photo-caption {
+  outline: 2px solid var(--guide-wine);
+}
 
+.guide-directory {
+  padding-block: clamp(30px, 3.4vw, 52px) clamp(34px, 4.1vw, 64px);
+  scroll-margin-block-start: 16px;
+}
+.guide-directory-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.guide-directory h2,
+.guide-table-note h2,
+.guide-venue-copy h3 {
+  font-family: var(--guide-serif);
+  font-weight: 500;
+  letter-spacing: -0.032em;
+  line-height: 1.15;
+}
+.guide-directory h2 {
+  font-size: clamp(32px, 3.3vw, 51px);
+}
 .discovery-search {
   display: flex;
-  flex: 0 1 270px;
   align-items: center;
   gap: 10px;
-  min-width: 0;
+  width: min(100%, 282px);
   min-height: 44px;
-  padding-inline: 14px 5px;
+  padding-inline: 13px 4px;
   border: 1px solid var(--sq-line-strong);
-  border-radius: 4px;
+  border-radius: 3px;
   color: var(--sq-text-2);
 }
-.discovery-search > svg { flex: none; }
+.discovery-search > svg {
+  flex: none;
+}
 .discovery-search input {
-  flex: 1;
-  min-width: 0;
   width: 100%;
+  min-width: 0;
   min-height: 42px;
   padding: 0;
   border: 0;
@@ -171,150 +249,270 @@
   color: var(--sq-ink);
   font-size: 16px;
 }
-.discovery-search input::placeholder { color: var(--sq-text-2); }
-.discovery-search input::-webkit-search-cancel-button { display: none; }
-.discovery-search:focus-within { border-color: var(--sq-saffron-ink); }
-.discovery-search:has(input:focus-visible) {
-  outline: 2px solid var(--sq-saffron-ink);
+.discovery-search input::placeholder {
+  color: var(--sq-text-2);
+}
+.discovery-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.discovery-search:focus-within {
+  outline: 2px solid var(--guide-wine);
   outline-offset: 2px;
 }
-.discovery-search input:focus-visible { outline: none; }
-.discovery-search button {
+.discovery-search input:focus-visible {
+  outline: none;
+}
+.discovery-search button,
+.guide-menu-arrow {
   display: grid;
   flex: none;
   place-items: center;
-  width: 40px;
+  width: 42px;
   height: 42px;
+}
+.discovery-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-block-start: 12px;
+  border-bottom: 1px solid var(--sq-line-strong);
+}
+.discovery-categories button {
+  min-height: 45px;
+  padding: 4px 1px;
+  margin-block-end: -1px;
+  border-bottom: 3px solid transparent;
+  color: var(--sq-text-2);
+  font-size: 14px;
+  font-weight: 550;
+}
+.discovery-categories button:hover {
+  color: var(--sq-ink);
+}
+.discovery-categories button[aria-pressed="true"] {
+  border-color: var(--guide-wine);
+  color: var(--guide-wine);
 }
 
 .guide-venues {
   display: grid;
-  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
-  gap: clamp(22px, 3vw, 44px);
-  padding-block-start: clamp(20px, 2.2vw, 32px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px clamp(32px, 4vw, 64px);
+  padding-block: 22px;
+  border-bottom: 1px solid var(--sq-line-strong);
+  list-style: none;
 }
 .dining-guide .home-venue {
-  display: block;
-  min-width: 0;
-  align-self: start;
+  display: grid;
+  grid-template-columns: clamp(92px, 9.3vw, 148px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 24px);
+  height: 100%;
 }
-.venue-photo {
+.guide-thumb {
   width: 100%;
-  height: clamp(272px, min(32vw, 45vh), 456px);
+  aspect-ratio: 1.24;
   border-radius: 2px;
 }
-.venue-photo img {
-  transition: transform 350ms var(--sq-ease);
+.guide-venue-copy h3 {
+  font-size: clamp(24px, 2.2vw, 35px);
 }
-.venue-caption {
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 12px 18px;
-  padding-block: 18px 4px;
-}
-.venue-details h2,
-.guide-table-note h2 {
-  font-family: var(--sq-font-display);
-  font-weight: 500;
-  letter-spacing: -0.045em;
-  line-height: 1.18;
-}
-.venue-details h2 {
-  font-size: clamp(29px, 2.9vw, 42px);
-}
-.venue-details p {
-  margin-top: 5px;
+.guide-venue-copy p {
+  margin-block-start: 5px;
   color: var(--sq-text-2);
   font-size: 14px;
 }
-.dining-guide[dir="rtl"] :is(.venue-details h2, .guide-table-note h2) {
-  line-height: 1.4;
-  letter-spacing: 0;
+.guide-menu-arrow {
+  border: 1px solid var(--sq-line-strong);
+  border-radius: 50%;
+  color: var(--guide-wine);
 }
-.venue-menu {
-  align-self: center;
-  gap: 7px;
-  padding-block: 5px;
-  border-bottom: 1px solid var(--sq-ink);
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
+.home-venue:is(:hover, :focus-visible) h3 {
+  color: var(--guide-wine);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
 }
-.home-venue:focus-visible .venue-menu {
-  border-color: var(--sq-saffron-ink);
-  color: var(--sq-saffron-ink);
+.home-venue:is(:hover, :focus-visible) .guide-menu-arrow {
+  background: var(--guide-wine);
+  color: var(--sq-canvas);
+  border-color: var(--guide-wine);
 }
-@media (hover: hover) {
-  .home-venue:hover .venue-photo img { transform: scale(1.025); }
-  .home-venue:hover .venue-menu {
-    border-color: var(--sq-saffron-ink);
-    color: var(--sq-saffron-ink);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .guide-cover-photo img,
+  .guide-thumb img {
+    transition: transform 320ms var(--sq-ease);
+  }
+  .guide-cover-photo:hover img,
+  .home-venue:hover .guide-thumb img {
+    transform: scale(1.025);
   }
 }
 
 .guide-table-note {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+  grid-template-columns: auto minmax(0, 0.8fr) minmax(0, 1fr);
   align-items: center;
   gap: 22px;
-  margin-top: clamp(48px, 5.2vw, 78px);
-  padding-block: clamp(26px, 3vw, 44px);
-  border-block: 1px solid var(--sq-line-strong);
+  padding-block: clamp(24px, 3vw, 44px);
+  background: var(--sq-sunken);
 }
-.guide-table-note__title { gap: 14px; }
-.guide-table-note h2 { font-size: clamp(26px, 2.5vw, 34px); }
+.guide-table-note > svg {
+  color: var(--guide-wine);
+}
+.guide-table-note h2 {
+  font-size: clamp(26px, 2.4vw, 38px);
+}
 .guide-table-note p {
-  max-width: 60ch;
+  max-width: 56ch;
   color: var(--sq-text-2);
-  font-size: 16px;
-  line-height: 1.65;
 }
 .guide-footer {
-  gap: 12px;
-  padding-block: 24px;
-  color: var(--sq-text-2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-block: 20px;
   font-size: 13px;
+  color: var(--sq-text-2);
 }
-.guide-footer small { font: inherit; }
+.guide-footer small {
+  font: inherit;
+}
 
-@media (min-width: 700px) and (max-width: 1040px) {
-  .venue-caption { flex-direction: column; }
-  .venue-menu { align-self: flex-start; }
+.dining-guide[dir="rtl"] .guide-cover h1 {
+  font-size: clamp(72px, 7.6vw, 122px);
+  line-height: 1.13;
+  letter-spacing: 0;
+  word-spacing: normal;
 }
-@media (max-width: 699px) {
-  .guide-header { min-height: 65px; }
-  .guide-brand { gap: 6px; font-size: 17px; }
-  .guide-brand__mark { width: 27px; height: 27px; }
-  .guide-brand__mark svg { width: 16px; height: 16px; }
-  .guide-nav { column-gap: 10px; font-size: 13px; }
-  .guide-language, .guide-admin { gap: 5px; }
-  .guide-title { padding-block: 32px 26px; }
-  .guide-toolbar {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-    padding-block: 9px;
+.dining-guide[dir="rtl"] .guide-cover-copy p {
+  margin-block-start: 1.65em;
+}
+.dining-guide[dir="rtl"] .guide-cover em {
+  font-style: normal;
+}
+.dining-guide[dir="rtl"]
+  :is(.guide-directory h2, .guide-venue-copy h3, .guide-table-note h2) {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.guide-venue-copy bdi:dir(ltr) {
+  font-family: "Fraunces", Georgia, serif;
+}
+
+@media (max-width: 840px) {
+  .guide-header {
+    grid-template-columns: 1fr auto;
+    min-height: 64px;
   }
-  .discovery-search { flex: auto; }
-  .discovery-categories { gap: 8px; }
-  .guide-venues { grid-template-columns: 1fr; gap: 30px; }
-  .venue-photo { height: auto; aspect-ratio: 1.55; }
-  .venue-caption {
+  .guide-nav {
+    display: none;
+  }
+  .guide-venues {
+    column-gap: 24px;
+  }
+  .dining-guide .home-venue {
+    grid-template-columns: 82px minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .guide-menu-arrow {
+    width: 34px;
+    height: 34px;
+  }
+}
+@media (max-width: 680px) {
+  .guide-cover {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guide-cover-copy {
+    min-height: 0;
+    padding-block: 24px 28px;
+  }
+  .guide-cover-copy::after {
+    height: 8px;
+    background-size: 8px 8px;
+  }
+  .guide-cover h1 {
+    font-size: clamp(52px, 11vw, 68px);
+  }
+  .dining-guide[dir="rtl"] .guide-cover h1 {
+    font-size: clamp(59px, 13vw, 76px);
+  }
+  .guide-cover-copy p {
+    margin-block: 12px 14px;
+    line-height: 1.5;
+  }
+  .guide-cover-photo {
+    height: clamp(126px, 35vw, 202px);
+  }
+  .guide-photo-caption {
+    inset-inline-end: var(--guide-gutter);
+    inset-block-end: 10px;
+  }
+  .guide-browse {
+    min-height: 44px;
+  }
+  .guide-directory {
+    padding-block: 24px 32px;
+  }
+  .guide-directory-head {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 14px;
-    padding-block-start: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
-  .venue-menu { font-size: 13px; }
-  .guide-table-note { grid-template-columns: 1fr; gap: 12px; }
+  .discovery-search {
+    width: 100%;
+  }
+  .discovery-categories {
+    margin-block-start: 5px;
+  }
+  .guide-venues {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0;
+  }
+  .guide-venues li + li {
+    border-top: 1px solid var(--sq-line);
+  }
+  .dining-guide .home-venue {
+    grid-template-columns: 86px minmax(0, 1fr) auto;
+    gap: 14px;
+    padding-block: 14px;
+  }
+  .guide-table-note {
+    grid-template-columns: auto 1fr;
+    gap: 8px 14px;
+  }
+  .guide-table-note p {
+    grid-column: 2;
+    font-size: 15px;
+  }
+  .guide-table-note > svg {
+    width: 28px;
+  }
 }
-@media (max-width: 399px) {
-  .guide-nav { gap: 7px; }
-  .guide-brand { font-size: 16px; }
-  .guide-admin svg { display: none; }
-  .guide-language svg { width: 14px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .venue-photo img { transition: none; }
-  .home-venue:hover .venue-photo img { transform: none; }
+@media (max-width: 420px) {
+  .guide-header {
+    gap: 8px;
+    min-height: 58px;
+  }
+  .guide-brand {
+    font-size: 23px;
+    gap: 5px;
+  }
+  .guide-brand-mark {
+    width: 27px;
+  }
+  .guide-tools {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .guide-language,
+  .guide-admin {
+    gap: 5px;
+  }
+  .guide-admin {
+    padding-inline: 8px;
+  }
 }
