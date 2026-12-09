@@ -1,0 +1,182 @@
+/* The table guide pairs one instruction at a time with an object from that step. */
+.guide-table-note.guide-width {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  width: min(
+    calc(100% - 2 * var(--guide-gutter)),
+    calc(1600px - 2 * var(--guide-gutter))
+  );
+  padding: 0;
+  background: #2b3d34;
+  color: #fff7e6;
+}
+.table-guide-copy {
+  align-self: center;
+  padding: clamp(24px, 3.4vw, 55px);
+}
+.table-guide-copy h2 {
+  font-size: clamp(30px, 3.2vw, 49px);
+  text-wrap: balance;
+}
+.table-guide-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-block: 16px 13px;
+}
+.table-guide-steps button {
+  min-height: 44px;
+  padding-inline: 5px;
+  border-bottom: 2px solid transparent;
+  color: #e0decb;
+  font-size: 15px;
+}
+.table-guide-steps button[aria-pressed="true"] {
+  border-color: #efbd82;
+  color: #fff9ef;
+  font-weight: 650;
+}
+.table-guide-steps button:hover {
+  color: white;
+}
+.dining-guide .table-guide-steps button:focus-visible {
+  outline-color: #efbd82;
+}
+.table-guide-copy p {
+  min-block-size: 4.65em;
+  max-width: 46ch;
+  line-height: 1.55;
+  color: #f0eee3;
+}
+.table-guide-stage {
+  display: grid;
+  place-items: center;
+  min-height: 262px;
+  padding-block: 15px;
+  overflow: clip;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 36% 20%, #faf0d8 0%, transparent 58%),
+    linear-gradient(160deg, #eadbbc 33%, #d7bc93 100%);
+}
+.table-guide-object {
+  display: grid;
+  width: 100%;
+  place-items: center;
+  perspective: 700px;
+  color: var(--sq-ink);
+}
+.table-guide-phone {
+  position: relative;
+  padding: 6px;
+  width: 132px;
+  background: #292a26;
+  border-radius: 21px;
+  border: 1px solid #47433d;
+  box-shadow:
+    3px 4px #4e483d,
+    6px 7px #37332d,
+    13px 15px 14px -9px #4538207a;
+  transform: rotateY(-12deg) rotateX(7deg) rotateZ(-8deg);
+}
+.table-guide-phone-screen {
+  background: var(--sq-canvas);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.table-guide-phone-screen > img {
+  width: 100%;
+  height: 74px;
+  object-fit: cover;
+}
+.table-guide-phone::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 28px;
+  height: 6px;
+  transform: translateX(-50%);
+  border-radius: 12px;
+  background: #191915;
+}
+.table-guide-phone-menu {
+  padding: 9px 10px 15px;
+}
+.table-guide-phone-menu strong {
+  font: 600 17px/1.35 var(--guide-serif);
+}
+.table-guide-phone-menu span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--sq-line);
+  padding-top: 5px;
+  margin-top: 5px;
+  font-size: 12px;
+}
+.table-guide-phone-menu svg {
+  color: var(--sq-success);
+}
+.table-guide-ticket {
+  position: relative;
+  width: 170px;
+  padding: 22px 18px 26px;
+  background: #fffcf0;
+  color: #2d342d;
+  transform: rotateY(-12deg) rotateX(8deg) rotateZ(7deg);
+  filter: drop-shadow(6px 10px 5px #58452744);
+}
+.table-guide-ticket::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 5px;
+  background:
+    linear-gradient(135deg, #fffcf0 25%, transparent 25%) 0 0/10px 10px,
+    linear-gradient(225deg, #fffcf0 25%, transparent 25%) 0 0/10px 10px;
+}
+.table-guide-ticket strong {
+  display: block;
+  margin-block: 5px 11px;
+  font-family: var(--guide-serif);
+  font-size: 20px;
+}
+.table-guide-ticket-lines {
+  padding-block: 8px;
+  border-block: 1px dashed #7c806d;
+}
+.table-guide-ticket-lines span {
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .table-guide-object {
+    animation: guide-object-arrives 460ms cubic-bezier(0.16, 0.79, 0.29, 1) both;
+  }
+  @keyframes guide-object-arrives {
+    from {
+      opacity: 0.45;
+      transform: translateY(9px) rotate(-2deg);
+    }
+  }
+}
+@media (max-width: 680px) {
+  .guide-table-note.guide-width {
+    grid-template-columns: 1fr;
+  }
+  .table-guide-copy {
+    padding: 22px;
+  }
+  .table-guide-steps {
+    gap: 4px 10px;
+    margin-block: 8px 10px;
+  }
+  .table-guide-copy p {
+    font-size: 15px;
+  }
+  .table-guide-stage {
+    min-height: 228px;
+  }
+}
